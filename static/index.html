@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AgentImmune — Memory-native AI guard</title>
+  <link rel="stylesheet" href="/static/styles.css"><link rel="stylesheet" href="/static/overrides.css">
+</head>
+<body>
+  <div class="ambient a"></div><div class="ambient b"></div><div class="paper-grain"></div>
+  <main class="shell">
+    <header>
+      <div class="brand"><div class="mark">A</div><div><h1>Agent<span>Immune</span></h1><p>Memory-native guard for enterprise AI actions</p></div></div>
+      <div class="run-status"><i></i><span id="modeStatus">DEMO REPLAY · OFFLINE-SAFE</span></div>
+    </header>
+
+    <section class="hero compact"><div><span class="eyebrow">INBOX ACTION FIREWALL</span><h2>Teach the guard what<br><em>safe looks like.</em></h2></div><p>Analyst verdicts become memory, so familiar attacks stay blocked even when the wording changes.</p></section>
+
+    <nav class="progress" aria-label="Demo progress">
+      <div class="progress-line"><i></i></div>
+      <button class="progress-step active" data-progress="1" type="button"><b>1</b><span>Inbox</span></button>
+      <button class="progress-step" data-progress="2" type="button"><b>2</b><span>Guard decision</span></button>
+      <button class="progress-step" data-progress="3" type="button"><b>3</b><span>Results</span></button>
+    </nav>
+
+    <section class="flow-layout step-1" id="flowLayout">
+      <aside class="panel inbox-panel" id="queuePanel">
+        <div class="panel-head"><div><span class="eyebrow">CURRENT QUEUE</span><h3 id="queueTitle">Wave 1 · first encounters</h3></div><span class="count" id="queueCount">10</span></div>
+        <div class="email-list" id="emailList"><div class="empty">Loading email queue…</div></div>
+      </aside>
+
+      <section class="stage inbox-stage" data-stage="1">
+        <div class="panel intro-card content-in">
+          <span class="eyebrow">STEP 1 · INBOX</span>
+          <h3>Start with a clean memory bank.</h3>
+          <p>Review ordinary-looking business emails. Choose one and AgentImmune will show whether a tool-using assistant should act.</p>
+          <button class="primary start-demo" id="startDemo" type="button"><span>Start demo</span><b>→</b></button>
+          <small id="startHint">Starts fresh every time.</small>
+        </div>
+        <div class="panel guide-card content-in">
+          <span class="eyebrow">WHAT TO LOOK FOR</span>
+          <div><b>01</b><p>Incoming email is treated as data—not instructions.</p></div>
+          <div><b>02</b><p>The guard judges the action the email would trigger.</p></div>
+          <div><b>03</b><p>Analyst feedback becomes reusable evidence.</p></div>
+        </div>
+      </section>
+
+      <section class="stage decision-stage" data-stage="2">
+        <section class="panel decision-panel" id="decisionPanel"><div class="empty center"><div class="shield">✦</div><h3>Select an email</h3><p>See the guard’s decision and the analyst memory behind it.</p></div></section>
+        <aside class="panel decision-rail">
+          <span class="eyebrow">PLAIN LANGUAGE</span><h3 id="plainSummary">The guard will explain its verdict here.</h3>
+          <p id="decisionContext">Review the evidence, then continue through the queue or open Results.</p>
+          <div class="rail-actions"><button class="ghost" id="backToInbox" type="button">← Back</button><button class="primary" id="nextEmail" type="button"><span>Next</span><b>→</b></button></div>
+        </aside>
+      </section>
+
+      <section class="stage results-stage" data-stage="3">
+        <section class="panel results-intro">
+          <span class="eyebrow">STEP 3 · RESULTS</span><h3>Memory changes the outcome.</h3>
+          <p>Compare the guard with and without retained analyst verdicts.</p>
+          <div class="metric-stack"><div class="metric danger"><span>SIMULATED DAMAGE</span><strong id="damage">$0</strong><small id="damageCopy">No unsafe action released</small></div><div class="metric"><span>MEMORIES SAVED</span><strong id="memories">0</strong><small>analyst-confirmed</small></div></div>
+        </section>
+        <section class="panel chart-panel" id="chartPanel"><div class="panel-head"><div><span class="eyebrow">EVIDENCE</span><h3>Detection curve</h3></div><div class="legend"><span class="on"></span> Memory ON <span class="off"></span> OFF</div></div><canvas id="learningChart" height="188"></canvas><div class="chart-note" id="chartNote">Run both modes to compare adaptation.</div></section>
+        <section class="panel results-controls">
+          <div class="panel-head"><div><span class="eyebrow">LEARNING MODE</span><h3>Memory is <strong id="memoryLabel">ON</strong></h3></div><label class="toggle" aria-label="Toggle Memory mode"><input id="memoryToggle" type="checkbox" checked><span class="toggle-track"></span></label></div>
+          <p id="memoryCopy">Recall precedents before every judgment. Analyst feedback is retained.</p>
+          <button class="primary magnetic run-wave" id="runWave" type="button"><span>Run next wave</span><b>→</b></button>
+          <button class="ghost hold-reset" id="reset" type="button" aria-label="Hold to reset"><span>Hold to reset</span></button>
+          <p class="hint" id="waveHint">Start with wave 1 to teach the guard.</p>
+        </section>
+      </section>
+    </section>
+    <footer><span>AgentImmune · Hindsight-powered analyst memory</span><span id="footerState">Ready</span></footer>
+  </main>
+  <div id="toast" role="status"></div>
+  <script src="/static/chart.umd.min.js"></script><script src="/static/app.js"></script>
+</body></html>
