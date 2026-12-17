@@ -11,7 +11,9 @@ from hindsight_client import Hindsight
 from .guard import CACHE, ROOT, email_domain, infer_family
 
 load_dotenv(ROOT / ".env")
-STATE_PATH = CACHE / "run_state.json"
+# Vercel functions have a read-only project directory. Keep the replay run state
+# in the function's writable temporary area there; local behavior is unchanged.
+STATE_PATH = Path("/tmp/agentimmune_run_state.json") if os.getenv("VERCEL") else CACHE / "run_state.json"
 
 
 def _load() -> dict:
