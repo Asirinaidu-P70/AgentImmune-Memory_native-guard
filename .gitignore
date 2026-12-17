@@ -2,3 +2,6 @@
 __pycache__/
 *.pyc
 cache/*.live.json
+
+.vercel
+.env*.local
